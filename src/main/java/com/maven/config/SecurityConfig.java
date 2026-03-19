@@ -33,6 +33,13 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authz -> authz
+                        // Public endpoints - Static resources and JSP pages
+                        .requestMatchers("/").permitAll()
+                        .requestMatchers("/index.jsp").permitAll()
+                        .requestMatchers("/login.jsp").permitAll()
+                        .requestMatchers("/register.jsp").permitAll()
+                        .requestMatchers("/css/**").permitAll()
+                        .requestMatchers("/js/**").permitAll()
                         // Public endpoints - Health and Info
                         .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/info").permitAll()
