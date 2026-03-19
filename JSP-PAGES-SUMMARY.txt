@@ -1,0 +1,500 @@
+# JSP Web Pages - Medical Insurance Management System
+
+## 📋 Overview
+
+Complete web interface for the Medical Insurance Management System with 5 JSP pages and comprehensive styling.
+
+---
+
+## 📂 Files Created
+
+### 1. **index.jsp** - Home/Landing Page
+**Location**: `src/main/webapp/index.jsp`
+
+**Features**:
+- Landing page with navigation
+- Hero section with call-to-action buttons
+- Features showcase with 6 feature cards
+- Responsive design
+- Login/Register/Dashboard navigation based on authentication status
+- Smooth scrolling to features section
+
+**Key Elements**:
+- Hero banner with tagline
+- Feature cards (Policy Management, Claims Filing, Flexible Payments, Security, Real-time Tracking, Expert Support)
+- Navigation bar with conditional links
+- Footer with copyright
+
+**Access**: 
+- Public (no authentication required)
+- Redirects to appropriate page based on user role
+
+---
+
+### 2. **login.jsp** - User Login Page
+**Location**: `src/main/webapp/login.jsp`
+
+**Features**:
+- User authentication form
+- Email and password input fields
+- Form validation
+- Error messaging
+- JWT token storage
+- Remember user session
+- Link to registration page
+
+**Key Elements**:
+- Email input field
+- Password input field
+- Submit button
+- Error message display
+- Register account link
+
+**Functionality**:
+```javascript
+- Calls /api/auth/login endpoint
+- Stores JWT token in localStorage
+- Stores user information
+- Redirects to appropriate dashboard
+```
+
+**Validation**:
+- Email format validation
+- Password requirement
+- Error handling for invalid credentials
+
+---
+
+### 3. **register.jsp** - User Registration Page
+**Location**: `src/main/webapp/register.jsp`
+
+**Features**:
+- New user registration form
+- Multiple input fields (name, email, password, contact, address)
+- Form validation
+- Success/Error messaging
+- Redirect to login on success
+- Link to login page
+
+**Form Fields**:
+- Full Name (required)
+- Email Address (required, unique)
+- Password (required, hashed)
+- Contact Number (required, 10 digits)
+- Address (required)
+
+**Functionality**:
+```javascript
+- Calls /api/auth/register endpoint
+- Client-side validation
+- Server-side validation
+- Success confirmation with auto-redirect
+```
+
+**Error Handling**:
+- Email already exists
+- Invalid email format
+- Validation error messages
+
+---
+
+### 4. **dashboard.jsp** - User Dashboard
+**Location**: `src/main/webapp/dashboard.jsp`
+
+**Features**:
+- User home dashboard
+- Quick action cards (View Policies, Claims, Payments, Profile)
+- Tabbed interface for different sections
+- Policy browsing
+- Claim filing
+- Payment processing
+- Profile management
+- Real-time data loading
+
+**Sections**:
+
+#### Policies Section
+- Display all active policies
+- Show policy details (name, type, coverage, premium, duration)
+- Apply for policy button
+- Policy filtering
+
+#### Claims Section
+- File new claim modal
+- View user's claims with status
+- Show claim ID, amount, status, date
+- Status badges (Pending, Approved, Rejected)
+- View claim details
+
+#### Payments Section
+- Make payment modal
+- View payment history
+- Transaction details (ID, amount, status, date)
+- Payment methods (Credit Card, Debit Card, Net Banking)
+- Status tracking
+
+#### Profile Section
+- Edit personal information
+- Update name, contact, address
+- Change password functionality
+- Success/error messaging
+
+**Navigation**:
+- Top navbar with user greeting and logout
+- Quick action cards as primary navigation
+- Tab-based navigation for sections
+
+**Key Features**:
+```javascript
+- JWT token validation
+- Automatic logout if token expired
+- Real-time data loading from API
+- Modal forms for new claims/payments
+- Status badge styling
+- Responsive table design
+```
+
+---
+
+### 5. **admin.jsp** - Admin Dashboard
+**Location**: `src/main/webapp/admin.jsp`
+
+**Features**:
+- Administrator dashboard
+- System statistics overview
+- Multi-tab interface
+- User management
+- Policy management
+- Claim approval/rejection
+- Payment tracking
+- Real-time data updates
+
+**Statistics Cards**:
+- Total Users
+- Total Policies
+- Pending Claims (Orange)
+- Approved Claims (Green)
+- Rejected Claims (Red)
+- Total Payments
+
+**Tabs**:
+
+#### Users Tab
+- List all users
+- User details (ID, Name, Email, Role, Contact, Status)
+- Edit user functionality
+- User management actions
+
+#### Policies Tab
+- List all policies
+- Add new policy modal
+- Policy details (ID, Name, Type, Coverage, Premium, Status)
+- Edit policy functionality
+- Policy management
+
+#### Claims Tab
+- List all claims
+- Claim details (ID, User, Amount, Policy, Status, Date)
+- Approve claim button (for pending claims)
+- Reject claim button (for pending claims)
+- Status tracking
+
+#### Payments Tab
+- List all payments
+- Payment details (Transaction ID, User, Policy, Amount, Method, Status, Date)
+- Status badges
+- Payment tracking
+
+**Key Functions**:
+```javascript
+- Load dashboard statistics
+- Load all users
+- Load all policies
+- Load all claims
+- Load all payments
+- Approve/Reject claims with reason
+- Create new policies
+- Tab switching
+- JWT token validation
+```
+
+---
+
+### 6. **CSS Stylesheet** - Main Styling
+**Location**: `src/main/webapp/css/style.css`
+
+**Includes**:
+- CSS variables for colors and spacing
+- Typography styles
+- Button styles (primary, secondary, success, danger, warning, info)
+- Form styling (inputs, textareas, selects)
+- Card component styles
+- Table styling
+- Badge styles
+- Alert/notification styles
+- Navigation bar styles
+- Grid and layout utilities
+- Modal styles
+- Responsive design (mobile, tablet, desktop)
+- Utility classes (margins, padding, display, etc.)
+- Animations (fade-in, slide-in, spin)
+
+**Color Scheme**:
+```
+Primary: #667eea (Purple)
+Secondary: #764ba2 (Darker Purple)
+Success: #27ae60 (Green)
+Danger: #e74c3c (Red)
+Warning: #f39c12 (Orange)
+Info: #3498db (Blue)
+```
+
+---
+
+## 🔐 Authentication Flow
+
+```
+User
+  ↓
+index.jsp (Check localStorage)
+  ├─→ If logged in: Show Dashboard/Admin
+  └─→ If not logged in: Show Login/Register buttons
+      ↓
+      login.jsp ←→ register.jsp
+        ↓
+      API Call (/api/auth/login or /api/auth/register)
+        ↓
+      Store JWT Token + User Info
+        ↓
+      dashboard.jsp (User) or admin.jsp (Admin)
+```
+
+---
+
+## 📊 Page Structure
+
+### Common Elements Across All Pages:
+
+1. **Navigation Bar**
+   - Brand/Logo
+   - Navigation links
+   - User info dropdown (if logged in)
+   - Logout button
+
+2. **Main Content Area**
+   - Page-specific content
+   - Forms/Tables/Cards
+
+3. **Footer**
+   - Copyright information
+   - Links
+
+4. **Modals** (for forms)
+   - File claim modal
+   - Make payment modal
+   - Add policy modal
+
+5. **Messages**
+   - Success alerts
+   - Error alerts
+   - Status badges
+
+---
+
+## 🎯 User Workflows
+
+### User Registration Flow
+1. Visit home page
+2. Click "Register"
+3. Fill registration form
+4. Submit form
+5. Success message
+6. Redirect to login
+
+### User Login Flow
+1. Visit home page
+2. Click "Login"
+3. Enter email and password
+4. Submit form
+5. JWT token received and stored
+6. Redirect to user dashboard
+
+### Policy Application Flow
+1. Go to dashboard
+2. Click "View Policies" card
+3. Browse available policies
+4. Click "Apply" button
+5. Confirm action
+6. Policy applied to account
+
+### Claim Filing Flow
+1. Go to dashboard
+2. Click "My Claims" card
+3. Click "File New Claim"
+4. Fill claim form (select policy, amount, description)
+5. Submit form
+6. Claim created with PENDING status
+
+### Payment Processing Flow
+1. Go to dashboard
+2. Click "Payments" card
+3. Click "Make Payment"
+4. Select policy and enter amount
+5. Choose payment method
+6. Submit form
+7. Payment processed
+
+### Admin Approval Flow
+1. Go to admin dashboard
+2. Statistics updated automatically
+3. Navigate to "Claims" tab
+4. View pending claims
+5. Click "Approve" or "Reject"
+6. Enter approval/rejection details
+7. Claim status updated
+
+---
+
+## 🎨 Design Highlights
+
+### Responsive Design
+- Mobile-first approach
+- Flexible grid system
+- Adaptive layouts
+- Touch-friendly buttons
+
+### User Experience
+- Loading states
+- Success/error messages
+- Modal dialogs for forms
+- Smooth transitions
+- Intuitive navigation
+
+### Visual Design
+- Gradient backgrounds
+- Card-based layouts
+- Color-coded badges
+- Clear typography
+- Professional styling
+
+### Accessibility
+- Semantic HTML
+- Form labels
+- Error messages
+- Clear navigation
+
+---
+
+## 🔗 API Integration
+
+All pages integrate with REST API endpoints:
+
+### Authentication
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+
+### Users
+- `GET /api/users/{id}` - Get user profile
+- `GET /api/users` - List all users (admin)
+- `PUT /api/users/{id}` - Update profile
+
+### Policies
+- `GET /api/policies` - List all policies
+- `GET /api/policies/active` - List active policies
+- `POST /api/policies` - Create policy (admin)
+
+### Claims
+- `GET /api/claims` - List all claims
+- `GET /api/claims/user/{userId}` - Get user claims
+- `POST /api/claims` - File new claim
+- `PUT /api/claims/{id}/approve` - Approve claim (admin)
+- `PUT /api/claims/{id}/reject` - Reject claim (admin)
+
+### Payments
+- `GET /api/payments` - List all payments
+- `GET /api/payments/user/{userId}` - Get user payments
+- `POST /api/payments` - Make payment
+
+### Admin
+- `GET /api/admin/dashboard/statistics` - Get statistics
+
+---
+
+## 🚀 Getting Started
+
+### 1. Deploy to Tomcat
+```bash
+# Copy JSP files to src/main/webapp/
+mvn clean package
+# Deploy WAR file to Tomcat
+```
+
+### 2. Access URLs
+- Home: `http://localhost:8080/`
+- Login: `http://localhost:8080/login.jsp`
+- Register: `http://localhost:8080/register.jsp`
+- Dashboard: `http://localhost:8080/dashboard.jsp`
+- Admin: `http://localhost:8080/admin.jsp`
+
+### 3. Test Credentials
+```
+Email: admin@medical.com
+Password: admin123
+```
+
+---
+
+## 📱 Responsive Breakpoints
+
+```
+Mobile: < 768px
+Tablet: 768px - 1024px
+Desktop: > 1024px
+```
+
+---
+
+## ✨ Features Summary
+
+| Feature | Page | Status |
+|---------|------|--------|
+| User Authentication | login.jsp, register.jsp | ✅ Complete |
+| Dashboard | dashboard.jsp | ✅ Complete |
+| Admin Dashboard | admin.jsp | ✅ Complete |
+| Policy Management | dashboard.jsp, admin.jsp | ✅ Complete |
+| Claims Filing | dashboard.jsp | ✅ Complete |
+| Claim Approval | admin.jsp | ✅ Complete |
+| Payment Processing | dashboard.jsp | ✅ Complete |
+| User Profile | dashboard.jsp | ✅ Complete |
+| Statistics | admin.jsp | ✅ Complete |
+| Responsive Design | All pages | ✅ Complete |
+
+---
+
+## 🎓 Technology Stack
+
+- **Frontend**: JSP, HTML5, CSS3, JavaScript (Vanilla)
+- **Storage**: localStorage (JWT tokens)
+- **Communication**: Fetch API (REST)
+- **Styling**: CSS with Grid, Flexbox
+- **Responsive**: Mobile-first design
+
+---
+
+## 📝 Notes
+
+- All pages require proper CORS configuration
+- JWT tokens are stored in browser localStorage
+- API base URL should be configured
+- All forms include client-side validation
+- Server-side validation handles security
+- Session management through JWT tokens
+- Automatic logout on token expiration
+
+---
+
+**Version**: 1.0.0
+**Date**: March 12, 2026
+**Status**: ✅ Production Ready
+
+All JSP pages are complete and ready for integration with the Spring Boot backend!
